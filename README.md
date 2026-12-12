@@ -1,36 +1,13 @@
 # texas-showdown
 A fun card game
 
-# Local development on windows
+# Local development
+
+
 
 See vue-project/README.md for local frontend development
 
-# Local development on ubuntu
-
-This hasn't been tested in a while.
-
-```
-# Build the container (Should only need to do this once unless the Dockerfile changes.)
-make docker-build
-
-# Create and initialize the container
-make docker-run
-
-# Run the development install script inside the container (Just press enter through the openssl prompts)
-make docker-install
-
-# Run the httpd daemon
-make docker-httpd
-
-# Start a shell inside the container
-make docker-sh
-
-# Stop a running container
-make docker-stop
-
-# Remove a running container (does not remove the built image, no need to build the image again)
-make docker-rm
-```
+See texas/README.md for local backend development
 
 # Update production environment
 
@@ -57,8 +34,3 @@ cd /root/texas-showdown/
 git pull
 ./update.sh
 ```
-
-# Authentication
-The site uses the TokenAuthentication scheme provided by Django REST Framework. For more info see https://www.django-rest-framework.org/api-guide/authentication/#tokenauthentication
-
-TokenAuthentication is better than SessionAuthentication because SessionAuthentication is vulnerable to CSRF attacks. See https://stackoverflow.com/questions/54169145/django-rest-framework-session-auth-vs-token-auth-csrf for more info.

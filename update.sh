@@ -16,7 +16,9 @@ else
 fi
 
 cd /root/texas-showdown/vue-project/
-npm run build
+# Stop here if install or build fails, so the live site is left as is
+npm ci || exit 1
+npm run build || exit 1
 rm -rf /usr/share/nginx/$hostName/html/*
 cp -r dist/* /usr/share/nginx/$hostName/html/
 

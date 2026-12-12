@@ -67,5 +67,6 @@ export type TurnHistory = {
 
 export type Chat = {
     username: string,
-    chat: string
+    chat: string,
+    id: string
 }

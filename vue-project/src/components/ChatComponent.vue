@@ -64,7 +64,7 @@ defineExpose({
     <div class="modal-parent" v-if="showChat" @click="hide()">
         <div class="sidebar" @click="preventClose($event)">
             <div class="chats" ref="chatsRef">
-                <div v-for="chat in chats" class="chat">
+                <div v-for="chat in chats" class="chat" :key="chat.id">
                     <span class="yellow-text">
                         {{ currentGame?.player_set.find(player => player.username == chat['username'])?.name }}:
                     </span> {{ chat['chat'] }}

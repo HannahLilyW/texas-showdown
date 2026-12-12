@@ -27,7 +27,7 @@ getCompletedGames();
 <template>
 <h2>View Completed Games</h2>
 <div class="buttons-column">
-    <div class="button" v-for="game in completedGames" @click="viewCompletedGame(game.id)">
+    <div class="button" v-for="game in completedGames" :key="game.id" @click="viewCompletedGame(game.id)">
         {{ game.owner }}'s game
         <br>
         created on {{ (new Date(game.created)).toDateString() }} at {{ (new Date(game.created)).toLocaleTimeString() }}

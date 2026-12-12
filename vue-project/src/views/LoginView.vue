@@ -30,7 +30,7 @@ function login() {
                     error.value = 'Error logging in';
                 }
             })
-        } catch (e) {
+        } catch {
             error.value = 'Error logging in';
         }
     })

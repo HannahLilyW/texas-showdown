@@ -22,7 +22,7 @@ getPlayerStatistics();
         <div>Player</div>
         <div>Wins</div>
         <div>Losses</div>
-        <template v-for="playerStatistic in playerStatistics">
+        <template v-for="playerStatistic in playerStatistics" :key="playerStatistic.username">
             <div>{{ playerStatistic.username }}</div>
             <div>{{ playerStatistic.wins }}</div>
             <div>{{ playerStatistic.losses }}</div>

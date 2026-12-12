@@ -33,7 +33,7 @@ getCompletedGame();
 
 <template>
     <div class="turnhistory-set" v-if="game">
-        <template v-for="turnhistory in game.turnhistory_set">
+        <template v-for="(turnhistory, index) in game.turnhistory_set" :key="index">
             <template v-if="turnhistory.turn == 0">
                 <div class="hand">Hand {{ turnhistory.hand }}</div>
             </template>

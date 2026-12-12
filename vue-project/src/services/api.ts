@@ -227,7 +227,7 @@ export function startSocket() {
         }
 
         if (eventName == 'chat') {
-            chats.value.push(args[0]);
+            chats.value.push({...args[0], id: crypto.randomUUID()});
             unread.value = true;
         }
     });

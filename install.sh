@@ -7,13 +7,13 @@ fi
 
 # Check if nodejs is already installed and on correct version
 nodeVersion=$(node -v)
-if [[ $nodeVersion = v16* ]] 
+if [[ $nodeVersion = v24* ]] 
 then
-    echo "Node is already installed and on correct version (16)"
+    echo "Node is already installed and on correct version (24)"
 else
-    echo "Node v16 doesn't seem to be installed. Attempting to install..."
+    echo "Node v24 doesn't seem to be installed. Attempting to install..."
     dnf -y module reset nodejs
-    dnf -y module install nodejs:16
+    dnf -y module install nodejs:24
 fi
 
 dnf -y install python39

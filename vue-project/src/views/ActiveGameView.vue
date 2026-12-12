@@ -453,10 +453,10 @@ getCurrentGame();
             <div class="room-code-container">
                 <div class="center rye">ROOM CODE:</div>
                 <div class="room-code">
-                    <div class="rye room-code-letter" v-for="letter in roomCode" :key="letter">
+                    <div class="rye room-code-letter" v-for="(letter, i) in roomCode" :key="i">
                         {{ letter }}
                     </div>
-                    <div class="rye room-code-phonetic" v-for="letter in roomCode" :key="letter">
+                    <div class="rye room-code-phonetic" v-for="(letter, i) in roomCode" :key="i">
                         {{ phonetic[letter] }}
                     </div>
                 </div>
