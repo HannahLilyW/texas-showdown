@@ -15,6 +15,8 @@ else
     hostName=`cat hostname.txt`
 fi
 
+export PATH="/usr/local/bin:$PATH"
+
 if ! /usr/lib/texas/env/bin/python -c 'import sys, sqlite3; sys.exit(sys.version_info < (3, 12) or sqlite3.sqlite_version_info < (3, 31))'
 then
     echo "The virtual environment in /usr/lib/texas/env needs Python 3.12+ with SQLite 3.31+."

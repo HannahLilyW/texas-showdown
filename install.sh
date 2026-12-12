@@ -5,6 +5,8 @@ then
     exit
 fi
 
+export PATH="/usr/local/bin:$PATH"
+
 # Check if nodejs is already installed and on correct version
 nodeVersion=$(node -v)
 if [[ $nodeVersion = v24* ]] 
