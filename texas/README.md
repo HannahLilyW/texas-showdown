@@ -3,7 +3,7 @@ This is the backend.
 ## Local development on windows
 
 ### First time setup
-1. Set up venv by doing the following from this directory in cmd:
+1. Set up venv by doing the following from this directory in cmd (requires Python 3.12 or newer):
 
 ```
 python -m venv env

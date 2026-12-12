@@ -12,11 +12,15 @@ then
     echo "Node is already installed and on correct version (24)"
 else
     echo "Node v24 doesn't seem to be installed. Attempting to install..."
-    dnf -y module reset nodejs
-    dnf -y module install nodejs:24
+    dnf -y install nodejs24 nodejs24-npm || exit 1
+    # Rocky's package only provides node-24, npm-24 and npx-24, so add the usual names
+    for name in node npm npx
+    do
+        ln -sf /usr/bin/$name-24 /usr/local/bin/$name
+    done
 fi
 
-dnf -y install python39
+dnf -y install python3
 dnf -y install epel-release
 dnf -y install certbot
 dnf -y install nginx
@@ -26,8 +30,8 @@ echo "Please enter the domain name for the server (example: example.com):"
 read hostName
 
 cd /root/texas-showdown/vue-project/
-npm install
-npm run build
+npm ci || exit 1
+npm run build || exit 1
 mkdir -p /usr/share/nginx/$hostName/html
 cp -r dist/* /usr/share/nginx/$hostName/html/
 chown -R nginx:nginx /usr/share/nginx/$hostName/html
@@ -63,14 +67,14 @@ cp -r /root/texas-showdown/texas /usr/lib
 
 echo "Installing requirements for django server in python virtual environment..."
 cd /usr/lib/texas/
-python3.9 -m venv env
+python3 -m venv env
 source env/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt || exit 1
 
 # generate a secret key for the django server
 djangoSecretKey=$(python -c 'import string; import secrets; alphabet = string.ascii_letters + string.digits; print("".join(secrets.choice(alphabet) for i in range(64)))')
 
-certbot --nginx -d $hostName
+certbot --nginx -d $hostName || exit 1
 
 useradd daphne
 usermod --shell /sbin/nologin daphne

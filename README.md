@@ -11,11 +11,11 @@ See texas/README.md for local backend development
 
 # Update production environment
 
-Tested only on Rocky Linux 8
+For Rocky Linux 10
 
 ## First-time setup
 
-Follow the steps here for initial setup: https://www.digitalocean.com/community/tutorials/initial-server-setup-with-rocky-linux-8
+Follow the steps here for initial setup (written for Rocky Linux 9): https://www.digitalocean.com/community/tutorials/initial-server-setup-with-rocky-linux-9
 
 Run the following as root on the server:
 ```

@@ -39,18 +39,18 @@ async def connect(sid, environ, auth=''):
     global userids_to_sids
     userids_to_sids[f'user{user.id}'] = sid
 
-    sio_server.save_session(sid, {'username': user.username})
+    await sio_server.save_session(sid, {'username': user.username})
 
     if active_game:
-        sio_server.enter_room(sid, f'room{active_game.id}')
+        await sio_server.enter_room(sid, f'room{active_game.id}')
     else:
-        sio_server.enter_room(sid, 'join_existing_game')
+        await sio_server.enter_room(sid, 'join_existing_game')
 
 
 async def async_sio_leave_room(user_id, game_id):
     global userids_to_sids
     try:
-        sio_server.leave_room(userids_to_sids[f'user{user_id}'], f'room{game_id}')
+        await sio_server.leave_room(userids_to_sids[f'user{user_id}'], f'room{game_id}')
     except Exception as e:
         log.error(f'error leaving socketio room: {repr(e)}')
 
